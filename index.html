@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Example</title>
+  </head>
+  <body>
+  <button onclick="sendEventToNative()">Send event</button>
+  <script>
+      function sendEventToNative() {
+          if (window.nativeBridge) {
+              window.nativeBridge.postMessage(
+                  'start_payment',
+                  {
+                      order_id: '15'
+                  }
+              );
+          } else {
+              console.log('nativeBridge not ready');
+          }
+      }
+  </script>
+  </body>
+</html>
